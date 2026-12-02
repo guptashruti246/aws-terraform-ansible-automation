@@ -1,0 +1,31 @@
+- name: Install Docker
+  hosts: servers
+  become: yes
+  gather_facts: true
+
+  tasks:
+
+    - name: Upgrade all packages
+      dnf:
+        name: "*"
+        state: latest
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: Upgrade Docker in Amazon Linux
+      dnf:
+        name: docker
+        state: latest
+      when: ansible_facts['os_family'] == "RedHat" and ansible_facts['distribution'] == "Amazon"
+
+    - name: Update all packages to their latest version
+      apt:
+        name: "*"
+        state: latest
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Install Docker on Ubuntu
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+      when: ansible_facts['distribution'] == "Ubuntu"
