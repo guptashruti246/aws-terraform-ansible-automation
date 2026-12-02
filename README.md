@@ -1,34 +1,82 @@
 # AWS Infrastructure Provisioning & Configuration Management
 
-## Overview
-This project demonstrates AWS EC2 infrastructure provisioning using Terraform
-and multi-OS server configuration management using Ansible.
+## Project Overview
+
+This project demonstrates AWS infrastructure provisioning using Terraform and configuration management using Ansible.
+
+Terraform provisions EC2 infrastructure on AWS, while Ansible automates configuration and management of multiple Linux worker nodes through SSH.
 
 ## Architecture
-- AWS EC2 instances
-- Ubuntu Ansible control node
-- Ubuntu, Amazon Linux and Red Hat worker nodes
-- Terraform for infrastructure provisioning
-- Ansible for configuration management
 
-## Ansible Implementation
-- Host inventory management
-- SSH connectivity and ping tests
-- Ansible ad-hoc commands
-- OS detection using Ansible facts
-- Package management across Linux distributions
-- Nginx installation and service management
-- Docker package installation/update tasks
+Terraform
+   |
+   v
+AWS Infrastructure
+   |
+   +-- Ansible Control Node (Ubuntu)
+   |
+   +-- Ubuntu Worker
+   |
+   +-- Amazon Linux Worker
+   |
+   +-- Red Hat Worker
 
-## Project Structure
+## Technology Stack
 
-- terraform/ - Terraform infrastructure code
-- ansible/inventory/ - Development and production inventory templates
-- ansible/playbooks/ - Ansible playbooks
+- AWS EC2
+- Terraform
+- Ansible
+- Ubuntu Linux
+- Amazon Linux
+- Red Hat Linux
+- YAML
+- Git and GitHub
 
-## Tools
-AWS | Terraform | Ansible | Linux | YAML | Git | GitHub
+## Implementation
+
+### Terraform
+
+- Provisioned AWS EC2 instances for the Ansible control node and worker nodes.
+- Configured security groups and SSH key-pair access.
+- Used Terraform variables and for_each to manage multiple instances.
+- Configured AMIs, instance types and storage.
+
+### Ansible
+
+- Configured inventory files to manage worker nodes.
+- Established SSH connectivity between control and worker nodes.
+- Verified connectivity using Ansible ping ad-hoc commands.
+- Executed commands to retrieve system information, date and uptime.
+- Used Ansible facts to identify operating systems.
+- Automated package management across Linux distributions.
+- Installed and managed Nginx on Ubuntu.
+- Created Docker package-management tasks for supported distributions.
+
+## Repository Structure
+
+aws-terraform-ansible-automation/
+- terraform/
+  - ec2.tf
+  - variables.tf
+  - .terraform.lock.hcl
+- ansible/
+  - inventory/
+    - dev
+    - prd
+  - playbooks/
+    - install-nginx.yml
+    - install_package.yml
+    - show_date.yml
+- .gitignore
+- README.md
 
 ## Security
-Sensitive credentials, private SSH keys, Terraform state files and
-real server IP addresses are excluded from this repository.
+
+- Private SSH keys are excluded from version control.
+- Terraform state files are excluded.
+- Real server IP addresses are not published.
+- Credentials are not stored in the repository.
+
+## Learning Outcomes
+
+Hands-on experience with AWS EC2 provisioning, Terraform, Linux administration, SSH connectivity, Ansible inventories, ad-hoc commands, playbooks and multi-OS configuration management.
