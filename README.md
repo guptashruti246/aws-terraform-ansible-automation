@@ -4,22 +4,16 @@
 
 This project demonstrates AWS infrastructure provisioning using Terraform and configuration management using Ansible.
 
-Terraform provisions EC2 infrastructure on AWS, while Ansible automates configuration and management of multiple Linux worker nodes through SSH.
+Terraform provisions EC2 infrastructure, while Ansible manages Linux worker nodes through SSH.
 
 ## Architecture
 
-Terraform
-   |
-   v
-AWS Infrastructure
-   |
-   +-- Ansible Control Node (Ubuntu)
-   |
-   +-- Ubuntu Worker
-   |
-   +-- Amazon Linux Worker
-   |
-   +-- Red Hat Worker
+- AWS EC2 infrastructure
+- Ubuntu Ansible control node
+- Ubuntu worker node
+- Red Hat worker node
+- Terraform for infrastructure provisioning
+- Ansible for configuration management
 
 ## Technology Stack
 
@@ -27,56 +21,77 @@ AWS Infrastructure
 - Terraform
 - Ansible
 - Ubuntu Linux
-- Amazon Linux
 - Red Hat Linux
 - YAML
 - Git and GitHub
+- Nginx
+- Docker
 
 ## Implementation
 
 ### Terraform
 
-- Provisioned AWS EC2 instances for the Ansible control node and worker nodes.
-- Configured security groups and SSH key-pair access.
-- Used Terraform variables and for_each to manage multiple instances.
-- Configured AMIs, instance types and storage.
+- Provisioned EC2 infrastructure using Terraform.
+- Used variables and `for_each` to manage multiple instances.
+- Configured AMIs, instance types, storage and security groups.
 
 ### Ansible
 
-- Configured inventory files to manage worker nodes.
-- Established SSH connectivity between control and worker nodes.
-- Verified connectivity using Ansible ping ad-hoc commands.
-- Executed commands to retrieve system information, date and uptime.
-- Used Ansible facts to identify operating systems.
-- Automated package management across Linux distributions.
-- Installed and managed Nginx on Ubuntu.
-- Created Docker package-management tasks for supported distributions.
+- Configured static inventories for managed Linux hosts.
+- Established SSH connectivity between the control node and workers.
+- Used ad-hoc commands to verify connectivity.
+- Retrieved system information, date and uptime.
+- Used Ansible facts and conditional tasks for OS-specific configuration.
+- Installed and managed Nginx on Ubuntu and Red Hat.
+- Deployed a custom HTML webpage using Ansible.
+- Created a reusable Docker role with tasks, handlers and metadata.
+- Practised Ansible Vault for handling sensitive variables.
 
 ## Repository Structure
 
+```text
 aws-terraform-ansible-automation/
-- terraform/
-  - ec2.tf
-  - variables.tf
-  - .terraform.lock.hcl
-- ansible/
-  - inventory/
-    - dev
-    - prd
-  - playbooks/
-    - install-nginx.yml
-    - install_package.yml
-    - show_date.yml
-- .gitignore
-- README.md
+├── terraform/
+│   ├── ec2.tf
+│   ├── variables.tf
+│   └── .terraform.lock.hcl
+├── ansible/
+│   ├── inventory/
+│   │   ├── dev
+│   │   └── prd
+│   ├── playbooks/
+│   │   ├── install-nginx.yml
+│   │   ├── setup_nginx.yml
+│   │   ├── install_package.yml
+│   │   ├── show_date.yml
+│   │   ├── install_docker_with_role.yml
+│   │   └── files/
+│   │       └── index.html
+│   └── roles/
+│       └── docker/
+│           ├── tasks/
+│           ├── handlers/
+│           ├── meta/
+│           └── README.md
+├── .gitignore
+└── README.md
+Running Ansible Playbooks
+Update the sample inventory files with your own host addresses and configure SSH authentication locally.
 
-## Security
+Run playbooks from the repository root:
 
+ansible-playbook -i ansible/inventory ansible/playbooks/show_date.yml
+
+ansible-playbook -i ansible/inventory ansible/playbooks/setup_nginx.yml
+
+ansible-playbook -i ansible/inventory ansible/playbooks/install_docker_with_role.yml
+
+The Red Hat Docker CE repository must be configured before running the Docker role on Red Hat hosts.
+Security
 - Private SSH keys are excluded from version control.
 - Terraform state files are excluded.
-- Real server IP addresses are not published.
-- Credentials are not stored in the repository.
-
-## Learning Outcomes
-
-Hands-on experience with AWS EC2 provisioning, Terraform, Linux administration, SSH connectivity, Ansible inventories, ad-hoc commands, playbooks and multi-OS configuration management.
+- Public inventory files use example IP addresses.
+- Vault password files and sensitive local files are excluded.
+- Credentials should not be committed to the repository.
+Learning Outcomes
+Hands-on practice with AWS EC2, Terraform, Linux administration, SSH, Ansible inventories, ad-hoc commands, playbooks, OS-specific tasks, roles, Nginx deployment, Docker installation and Ansible Vault.

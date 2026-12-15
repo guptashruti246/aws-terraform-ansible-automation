@@ -1,0 +1,51 @@
+---
+- name: Setup Nginx with Custom File
+  hosts: servers
+  become: yes
+
+  vars:
+    nginx_web_root: "{{ '/var/www/html' if ansible_os_family == 'Debian' else '/usr/share/nginx/html' }}"
+    nginx_default_page: "{{ '/var/www/html/index.nginx-debian.html' if ansible_os_family == 'Debian' else '/usr/share/nginx/html/index.html' }}"
+    nginx_owner: "{{ 'www-data' if ansible_os_family == 'Debian' else 'nginx' }}"
+    nginx_group: "{{ 'www-data' if ansible_os_family == 'Debian' else 'nginx' }}"
+
+  tasks:
+    - name: Install Nginx on Ubuntu
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install Nginx on Red Hat
+      dnf:
+        name: nginx
+        state: present
+      when: ansible_os_family == "RedHat"
+
+    - name: Ensure web root directory exists
+      file:
+        path: "{{ nginx_web_root }}"
+        state: directory
+        owner: "{{ nginx_owner }}"
+        group: "{{ nginx_group }}"
+        mode: '0755'
+
+    - name: Remove default Nginx page
+      file:
+        path: "{{ nginx_default_page }}"
+        state: absent
+
+    - name: Copy custom HTML file
+      copy:
+        src: index.html
+        dest: "{{ nginx_web_root }}/index.html"
+        owner: "{{ nginx_owner }}"
+        group: "{{ nginx_group }}"
+        mode: '0644'
+
+    - name: Ensure Nginx is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes

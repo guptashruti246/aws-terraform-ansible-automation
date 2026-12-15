@@ -1,0 +1,48 @@
+---
+- name: Update Ubuntu package cache
+  apt:
+    update_cache: yes
+  when: ansible_facts["os_family"] == "Debian"
+
+- name: Install Docker on Ubuntu
+  apt:
+    name: docker.io
+    state: present
+  when: ansible_facts["os_family"] == "Debian"
+
+- name: Install Docker CE on Red Hat
+  dnf:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+  when: ansible_facts["os_family"] == "RedHat"
+
+- name: Ensure Docker group exists
+  group:
+    name: docker
+    state: present
+
+- name: Add login user to Docker group
+  user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: yes
+
+- name: Ensure Docker service is running
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Check Docker version
+  command: docker --version
+  register: docker_version
+  changed_when: false
+
+- name: Display Docker version
+  debug:
+    msg: "{{ docker_version.stdout }}"

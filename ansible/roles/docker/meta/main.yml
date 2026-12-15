@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  role_name: docker
+  author: Shruti Gupta
+  description: Install and manage Docker on Ubuntu and Red Hat Linux systems
+  license: MIT
+  min_ansible_version: "2.9"
+  galaxy_tags:
+    - docker
+    - linux
+    - ubuntu
+    - redhat
+
+dependencies: []

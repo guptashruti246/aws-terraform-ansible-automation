@@ -2,17 +2,24 @@
 .terraform/
 *.tfstate
 *.tfstate.*
-crash.log
 *.tfplan
+crash.log
 
 # Credentials and private keys
 *.pem
 *.key
 .aws/
 .ansible/
-
-# Ansible
+.env
 *.retry
 
-# Sensitive local files
-.env
+# Ansible Vault and secrets
+secrets.yml
+vault_password.txt
+vault_password
+*.vault
+*_secrets.yml
+
+# Local files
+*.log
+.DS_Store

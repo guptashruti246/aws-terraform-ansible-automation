@@ -1,0 +1,5 @@
+- name: Install Docker on managed Linux servers
+  hosts: servers
+  become: yes
+  roles:
+    - docker
